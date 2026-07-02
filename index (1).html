@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       EDIT: Update the page title with your name
+       ============================================================ -->
+  <title>Animesh Singh Chauhan — Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+          colors: {
+            bg:      '#0A0A0F',
+            surface: '#12121A',
+            card:    '#16161F',
+            border:  '#1E1E2E',
+            accent:  '#8B5CF6',
+            'accent-2': '#6366F1',
+            muted:   '#6B7280',
+            soft:    '#A1A1AA',
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%':   { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A0A0F;
+      color: #F5F5F5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Gradient glow behind hero headline */
+    .hero-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse at center,
+        rgba(139, 92, 246, 0.18) 0%,
+        rgba(99, 102, 241, 0.08) 50%,
+        transparent 75%);
+      pointer-events: none;
+      filter: blur(40px);
+    }
+
+    /* Subtle noise texture on cards */
+    .card-glass {
+      background: #16161F;
+      border: 1px solid #1E1E2E;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .card-glass:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      transform: translateY(-3px);
+    }
+
+    /* Accent underline on nav links */
+    .nav-link {
+      position: relative;
+      color: #A1A1AA;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: #8B5CF6;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover { color: #F5F5F5; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Pill tag */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      background: rgba(139, 92, 246, 0.12);
+      color: #C4B5FD;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      letter-spacing: 0.02em;
+    }
+
+    /* Skill chip */
+    .skill-chip {
+      background: #12121A;
+      border: 1px solid #1E1E2E;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #D4D4D8;
+      transition: border-color 0.2s, color 0.2s;
+      text-align: center;
+    }
+    .skill-chip:hover {
+      border-color: rgba(139, 92, 246, 0.5);
+      color: #F5F5F5;
+    }
+
+    /* Primary button */
+    .btn-primary {
+      background: linear-gradient(135deg, #8B5CF6, #6366F1);
+      color: #fff;
+      padding: 11px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* Ghost button */
+    .btn-ghost {
+      background: transparent;
+      color: #D4D4D8;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #1E1E2E;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ghost:hover { border-color: #8B5CF6; color: #F5F5F5; transform: translateY(-1px); }
+
+    /* Horizontal rule divider */
+    .section-divider {
+      width: 40px; height: 2px;
+      background: linear-gradient(90deg, #8B5CF6, #6366F1);
+      border-radius: 2px;
+      margin: 0 auto 12px;
+    }
+
+    /* Headshot placeholder ring */
+    .headshot-ring {
+      background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+      padding: 2px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    .headshot-inner {
+      background: #12121A;
+      border-radius: 18px;
+      overflow: hidden;
+      width: 280px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    /* Focus ring */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #8B5CF6;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .card-glass, .btn-primary, .btn-ghost {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-border"
+          style="background: rgba(10,10,15,0.85); backdrop-filter: blur(16px);">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+
+      <!-- EDIT: Replace with your name or logo text -->
+      <a href="#hero" class="text-white font-bold text-lg tracking-tight">
+        YN<span class="text-accent">.</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#about"    class="nav-link text-sm">About</a>
+        <a href="#skills"   class="nav-link text-sm">Skills</a>
+        <a href="#projects" class="nav-link text-sm">Projects</a>
+        <a href="#contact"  class="nav-link text-sm">Contact</a>
+        <!-- EDIT: Update href to your resume PDF path -->
+        <a href="Uploaded resume.pdf" download class="btn-primary text-sm py-2 px-4">
+          Resume
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </nav>
+
+      <!-- Hamburger -->
+      <button id="menu-btn" class="md:hidden text-soft p-1 rounded focus-visible:outline-accent"
+              aria-label="Toggle menu" aria-expanded="false">
+        <svg id="icon-open" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg id="icon-close" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" viewBox="0 0 24 24" class="hidden">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="md:hidden flex-col px-6 pb-5 pt-2 gap-4 border-t border-border"
+         style="background: rgba(10,10,15,0.97);">
+      <a href="#about"    class="nav-link text-sm py-2" onclick="closeMobileMenu()">About</a>
+      <a href="#skills"   class="nav-link text-sm py-2" onclick="closeMobileMenu()">Skills</a>
+      <a href="#projects" class="nav-link text-sm py-2" onclick="closeMobileMenu()">Projects</a>
+      <a href="#contact"  class="nav-link text-sm py-2" onclick="closeMobileMenu()">Contact</a>
+      <!-- EDIT: Update href to your resume PDF path -->
+      <a href="resume.pdf" download class="btn-primary text-sm mt-2 self-start">
+        Download Resume
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </a>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============================================================
+         SECTION 1 — HERO
+         ============================================================ -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden px-6">
+      <div class="hero-glow"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center pt-20">
+
+        <!-- Eyebrow badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-surface text-soft text-xs font-medium mb-8 reveal">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+          <!-- EDIT: Update status line as you like -->
+          Open to Internships &amp; Opportunities
+        </div>
+
+        <!-- EDIT: Replace [Your Name] with your actual name -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6 reveal">
+          Hi, I'm <span style="background: linear-gradient(135deg, #8B5CF6, #C4B5FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Animesh Singh Chauhan</span>.<br/>
+          CS undergrad focused on people, processes, and problem-solving 
+        </h1>
+
+        <!-- EDIT: Customize the subheadline to match your profile -->
+        <p class="text-soft text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10 reveal" style="animation-delay:0.1s">
+        I focus on keeping things simple. My goal is always to <strong class="text-white font-medium">clear up confusion, connect with people</strong>, and find the most straightforward way to solve a problem together." 
+        </p>
+
+        <div class="flex flex-wrap gap-4 justify-center reveal" style="animation-delay:0.2s">
+          <a href="#projects" class="btn-primary">
+            View My Work
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <!-- EDIT: Update href to your resume PDF path -->
+          <a href="Uploaded resume.pdf" download class="btn-ghost">
+            Download Resume
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+        </div>
+
+        <!-- Subtle scroll cue -->
+        <div class="mt-20 flex flex-col items-center gap-1 text-muted reveal" style="animation-delay:0.4s">
+          <span class="text-xs tracking-widest uppercase">Scroll</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="animate-bounce"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 2 — ABOUT
+         ============================================================ -->
+    <section id="about" class="py-24 px-6 border-t border-border">
+      <div class="max-w-6xl mx-auto">
+
+        <div class="text-center mb-16 reveal">
+          <div class="section-divider"></div>
+          <p class="text-accent text-xs font-semibold uppercase tracking-widest mb-2">About Me</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">The person behind the code</h2>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-14 reveal">
+
+          <!-- EDIT: Replace this placeholder with your actual headshot image.
+               Change the <div> block below to:
+               <img src="your-photo.jpg" alt="[Your Name]" class="rounded-[18px] w-full h-full object-cover" />
+               inside the .headshot-inner div.
+          -->
+          
+          <div class="flex-shrink-0 mx-auto md:mx-0">
+  <div class="headshot-ring">
+    <div class="headshot-inner w-50 h-50 rounded-2xl overflow-hidden">
+      <img src="photoAnni.jpeg" alt="Aryan Chauhan" class="w-full h-full object-cover" />
+    </div>
+  </div>
+</div>
+
+          <!-- About Text -->
+          <!-- EDIT: Customize every paragraph below with your actual story -->
+          <div class="flex-1 space-y-5 text-soft text-base leading-relaxed">
+            <p>
+              I'm <strong class="text-white">Animesh Singh Chauhan</strong>, a Computer Science major with a unique focus: I specialize in the people side of technology. My strength lies in understanding core problems first, rather than just jumping straight into the technical weeds.
+            </p>
+            <p>
+              My edge isn't just in writing code; it's in <strong class="text-white">understanding people's problems first</strong>. During my internships with <strong class="text-white">Celonis, Zscaler, and Google for Developers</strong>, I worked hands-on with enterprise platforms & I learned how to integrate these digital tools into real business workflows and, more importantly, how to communicate their value to non-technical teams in plain English.
+            </p>
+            <p>
+              I am a fast learner who thrives on making systems run smoother. Whether it is mapping out a new digital process, troubleshooting an IT workflow, or connecting the dots that others might miss, I am always looking for simple, practical ways to help teams work smarter.
+            </p>
+
+            <!-- Quick stats -->
+            <div class="grid grid-cols-3 gap-4 pt-4">
+              <!-- EDIT: Update these numbers -->
+              <div class="card-glass rounded-xl p-4 text-center">
+                <p class="text-2xl font-bold text-white">5</p>
+                <p class="text-xs text-muted mt-1">Internships</p>
+              </div>
+              <div class="card-glass rounded-xl p-4 text-center">
+                <p class="text-2xl font-bold text-white">2</p>
+                <p class="text-xs text-muted mt-1">Projects</p>
+              </div>
+              <!--- <div class="card-glass rounded-xl p-4 text-center">
+                <p class="text-2xl font-bold text-white">3+</p>
+                <p class="text-xs text-muted mt-1">Hackathons</p>
+              </div> ---->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 3 — SKILLS
+         ============================================================ -->
+    <section id="skills" class="py-24 px-6 border-t border-border">
+      <div class="max-w-6xl mx-auto">
+
+        <div class="text-center mb-16 reveal">
+          <div class="section-divider"></div>
+          <p class="text-accent text-xs font-semibold uppercase tracking-widest mb-2">Skills</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">What I work with</h2>
+        </div>
+
+        <!-- EDIT: Add, remove, or rename any skill below -->
+        <div class="space-y-10 reveal">
+
+          <!-- Category 1 -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-muted mb-4">Tools &amp; Platforms</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+              <div class="skill-chip">ServiceNow</div>
+              <div class="skill-chip">Celonis</div>
+              <div class="skill-chip">Git &amp; GitHub</div>
+              <div class="skill-chip">VS Code</div>
+              <div class="skill-chip">Android Studio</div>
+              <div class="skill-chip">IBM SkillsBuild</div>
+              <div class="skill-chip">MongoDB</div>
+              <!-- EDIT: Add more tools here -->
+             <!----<div class="skill-chip">+ Your Tool</div> ---->
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-muted mb-4">Languages</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+              <div class="skill-chip">Kotlin</div>
+              <div class="skill-chip">JavaScript</div>
+              <div class="skill-chip">HTML &amp; CSS</div>
+              <div class="skill-chip">SQL</div>
+              <div class="skill-chip">Java</div>
+              <!-- EDIT: Add more languages here -->
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-muted mb-4">Core Concepts</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              <div class="skill-chip">Process Mining</div>
+              <div class="skill-chip">Algorithms</div>
+              <div class="skill-chip">DBMS concepts</div>
+              <div class="skill-chip">Normalization</div>
+              <div class="skill-chip">Concurrency Control</div>
+              <div class="skill-chip">Ethical Hacking</div>
+              <!-- EDIT: Add more concepts here -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 4 — PROJECTS
+         ============================================================ -->
+    <section id="projects" class="py-24 px-6 border-t border-border">
+      <div class="max-w-6xl mx-auto">
+
+        <div class="text-center mb-16 reveal">
+          <div class="section-divider"></div>
+          <p class="text-accent text-xs font-semibold uppercase tracking-widest mb-2">Projects</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Things I've built</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- ======================================================
+     PROJECT CARD 1 — EXPENSE TRACKER
+     ====================================================== -->
+<div class="card-glass rounded-2xl p-6 flex flex-col gap-4 reveal">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-xl flex items-center justify-center"
+         style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.25);">
+      <!-- Dollar Sign Icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+    </div>
+    <a href="https://github.com/annis18/expense-tracker-pro" target="_blank" rel="noopener"
+       class="text-muted hover:text-accent transition-colors" aria-label="View project">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+
+  <h3 class="text-white font-semibold text-lg">Expense Tracker Pro</h3>
+
+  <p class="text-soft text-sm leading-relaxed flex-1">
+    A production-ready full-stack application for managing finances, featuring real-time data visualization, dynamic currency toggling, and secure JWT authentication.
+  </p>
+
+  <div class="flex flex-wrap gap-2">
+    <span class="tag">React</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">MongoDB</span>
+    <span class="tag">Tailwind</span>
+  </div>
+
+  <a href="https://expense-tracker-pro-indol.vercel.app" target="_blank" rel="noopener"
+     class="text-accent text-sm font-medium hover:underline mt-auto inline-flex items-center gap-1">
+    View Live Demo
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+</div>
+
+
+          <!-- ======================================================
+     PROJECT CARD — PERSONAL PORTFOLIO
+     ====================================================== -->
+<div class="card-glass rounded-2xl p-6 flex flex-col gap-4 reveal">
+  <div class="flex items-start justify-between">
+    <div class="w-10 h-10 rounded-xl flex items-center justify-center"
+         style="background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.25);">
+      <!-- Web Layout Icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+    </div>
+    <!-- Link to the GitHub Repository -->
+    <a href="https://github.com/annis18/Portfolio" target="_blank" rel="noopener"
+       class="text-muted hover:text-accent transition-colors" aria-label="View project">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+
+  <h3 class="text-white font-semibold text-lg">Personal Developer Portfolio</h3>
+
+  <p class="text-soft text-sm leading-relaxed flex-1">
+    A fully responsive, modern portfolio built to showcase my software engineering projects and technical skills. 
+  </p>
+
+  <div class="flex flex-wrap gap-2">
+    <span class="tag">HTML5</span>
+    <span class="tag">Tailwind CSS</span>
+    <span class="tag">JavaScript</span>
+  </div>
+
+  <!-- Link to the Live Site -->
+  <a href="https://annis18.github.io/Portfolio/" target="_blank" rel="noopener"
+     class="text-accent text-sm font-medium hover:underline mt-auto inline-flex items-center gap-1">
+    View Live Site
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+</div>
+
+
+          <!-- ======================================================
+               PROJECT CARD 3 — COMING SOON
+               ====================================================== -->
+          <div class="card-glass rounded-2xl p-6 flex flex-col gap-4 reveal">
+            <div class="flex items-start justify-between">
+              <!-- Using a muted grey color to indicate it's inactive -->
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center"
+                   style="background: rgba(161, 161, 170, 0.15); border: 1px solid rgba(161, 161, 170, 0.25);">
+                <!-- Clock Icon -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+            </div>
+
+            <h3 class="text-white font-semibold text-lg">Coming Soon...</h3>
+
+            <p class="text-soft text-sm leading-relaxed flex-1">
+              I am currently exploring new ideas and building my next project. This space will feature a new tool focused on streamlining workflows and solving everyday problems.
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="tag" style="color: #A1A1AA; border-color: rgba(161, 161, 170, 0.25); background: rgba(161, 161, 170, 0.12);">In Progress</span>
+              <span class="tag" style="color: #A1A1AA; border-color: rgba(161, 161, 170, 0.25); background: rgba(161, 161, 170, 0.12);">Planning</span>
+            </div>
+
+            <!-- Non-clickable "Stay Tuned" text instead of a link -->
+            <span class="text-muted text-sm font-medium mt-auto inline-flex items-center gap-1">
+              Stay Tuned
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 5 — CONTACT
+         ============================================================ -->
+    <section id="contact" class="py-28 px-6 border-t border-border">
+      <div class="max-w-2xl mx-auto text-center reveal">
+
+        <div class="section-divider"></div>
+        <p class="text-accent text-xs font-semibold uppercase tracking-widest mb-2">Contact</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-5">Let's Connect</h2>
+        <p class="text-soft text-base leading-relaxed mb-10">
+          Whether you have an opportunity, a question, or just want to say hello —
+          my inbox is always open.
+        </p>
+
+        <!-- EDIT: Replace with your actual email address -->
+       <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chauhansinghanimesh9956@gmail.com" target="_blank" class="btn-primary text-base px-8 py-3 mx-auto mb-12 inline-flex">
+  Say Hello
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+</a>
+
+        <!-- Social Links -->
+        <div class="flex justify-center gap-5">
+
+          <!-- EDIT: Replace with your LinkedIn profile URL -->
+          <a href="https://linkedin.com/in/animeshsinghchauhan" target="_blank" rel="noopener"
+             class="flex items-center gap-2 text-soft hover:text-white text-sm font-medium
+                    border border-border hover:border-accent px-5 py-2.5 rounded-lg transition-all duration-200">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+            LinkedIn
+          </a>
+
+          <!-- EDIT: Replace with your GitHub profile URL -->
+          <a href="https://github.com/annis18" target="_blank" rel="noopener"
+             class="flex items-center gap-2 text-soft hover:text-white text-sm font-medium
+                    border border-border hover:border-accent px-5 py-2.5 rounded-lg transition-all duration-200">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483
+              0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608
+              1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951
+              0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844
+              c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688
+              0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482
+              A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+            </svg>
+            GitHub
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="border-t border-border py-8 px-6 text-center">
+    <p class="text-muted text-xs">
+      <!-- EDIT: Replace with your name and update the year if needed -->
+      Designed &amp; built by <span class="text-soft">Animesh Singh Chauhan</span> &mdash; 2026
+    </p>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT — Mobile Menu + Scroll Reveal
+       ============================================================ -->
+  <script>
+    // ── Mobile menu toggle ──────────────────────────────────────
+    const menuBtn   = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen  = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Close menu if user clicks outside
+    document.addEventListener('click', (e) => {
+      if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    // ── Scroll reveal ────────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Immediately reveal elements already in viewport on load
+    window.addEventListener('load', () => {
+      revealEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          el.classList.add('visible');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
